@@ -1,0 +1,8 @@
+[package]
+name = "why-is-my-future-so-big"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+reqwest = "0.13.4"
