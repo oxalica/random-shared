@@ -7,13 +7,11 @@ fn zero() -> usize {
 
 fn criterion_benchmark(c: &mut Criterion) {
     c.bench_function("background", |b| {
-        b.iter(|| zero());
+        b.iter(zero);
     });
 
     c.bench_function("gettid", |b| {
-        b.iter(|| {
-            let _ = rustix::thread::gettid();
-        });
+        b.iter(rustix::thread::gettid);
     });
 
     c.bench_function("thread_local_ptr", |b| {
@@ -24,7 +22,7 @@ fn criterion_benchmark(c: &mut Criterion) {
             }
             TAG.with(|p| std::ptr::from_ref(p) as usize)
         }
-        b.iter(|| my_gettid());
+        b.iter(my_gettid);
     });
 }
 
