@@ -1,0 +1,30 @@
+[package]
+name = "benchmarks"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+mimalloc = ["dep:mimalloc"]
+jemalloc = ["dep:tikv-jemallocator"]
+
+[dependencies]
+criterion = "0.8.2"
+mimalloc = { version = "0.1.52", optional = true }
+rand = "0.10.1"
+rustix = { version = "1.1.4", features = ["thread"] }
+slab = "0.4.12"
+spin = "0.12.0"
+tikv-jemallocator = { version = "0.7.0", optional = true }
+
+[[bench]]
+name = "alloc"
+harness = false
+
+[[bench]]
+name = "sync"
+harness = false
+
+[[bench]]
+name = "thread_unique_id"
+harness = false
